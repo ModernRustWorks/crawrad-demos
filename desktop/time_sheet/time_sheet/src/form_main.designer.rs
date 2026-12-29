@@ -1637,7 +1637,7 @@ pub struct App {
     pub ds_projects_error: Option<String>,
     #[rust]
     pub ds_projects_revision: Option<u64>,
-    #[rust]
+    #[rust("2000-01-01".to_string())]
     pub dtp_day_date_time_bound: String,
     #[rust]
     pub dtp_day_declared_readonly: bool,
@@ -2203,7 +2203,7 @@ impl App {
                 layout: &self.form.lbl_doing.layout,
                 word_wrap: self.form.lbl_doing.word_wrap,
                 auto_size: self.form.lbl_doing.auto_size,
-                size: (300.0, 16.0),
+                size: (f64::from(self.form.lbl_doing.width.max(1.0)), f64::from(self.form.lbl_doing.height.max(1.0))),
             },
         );
         self.ui.widget(id!(edt_doing_vis)).set_visible(cx, self.form.edt_doing.visible && self.form.pnl_clock.visible);
@@ -2268,7 +2268,7 @@ impl App {
                 layout: &self.form.lbl_for.layout,
                 word_wrap: self.form.lbl_for.word_wrap,
                 auto_size: self.form.lbl_for.auto_size,
-                size: (200.0, 16.0),
+                size: (f64::from(self.form.lbl_for.width.max(1.0)), f64::from(self.form.lbl_for.height.max(1.0))),
             },
         );
         self.ui.widget(id!(cbo_doing)).set_visible(cx, self.form.cbo_doing.visible && self.form.pnl_clock.visible);
@@ -2323,7 +2323,7 @@ impl App {
                 layout: &self.form.lbl_clock.layout,
                 word_wrap: self.form.lbl_clock.word_wrap,
                 auto_size: self.form.lbl_clock.auto_size,
-                size: (160.0, 40.0),
+                size: (f64::from(self.form.lbl_clock.width.max(1.0)), f64::from(self.form.lbl_clock.height.max(1.0))),
             },
         );
         self.ui.widget(id!(btn_clock)).set_visible(cx, self.form.btn_clock.visible && self.form.pnl_clock.visible);
@@ -2394,7 +2394,7 @@ impl App {
                 layout: &self.form.lbl_week.layout,
                 word_wrap: self.form.lbl_week.word_wrap,
                 auto_size: self.form.lbl_week.auto_size,
-                size: (250.0, 32.0),
+                size: (f64::from(self.form.lbl_week.width.max(1.0)), f64::from(self.form.lbl_week.height.max(1.0))),
             },
         );
         self.ui.widget(id!(btn_after)).set_visible(cx, self.form.btn_after.visible);
@@ -2446,7 +2446,7 @@ impl App {
                 layout: &self.form.lbl_total.layout,
                 word_wrap: self.form.lbl_total.word_wrap,
                 auto_size: self.form.lbl_total.auto_size,
-                size: (340.0, 32.0),
+                size: (f64::from(self.form.lbl_total.width.max(1.0)), f64::from(self.form.lbl_total.height.max(1.0))),
             },
         );
         self.ui.widget(id!(cbo_filter)).set_visible(cx, self.form.cbo_filter.visible);
@@ -2526,7 +2526,7 @@ impl App {
                 layout: &self.form.lbl_list.layout,
                 word_wrap: self.form.lbl_list.word_wrap,
                 auto_size: self.form.lbl_list.auto_size,
-                size: (200.0, 26.0),
+                size: (f64::from(self.form.lbl_list.width.max(1.0)), f64::from(self.form.lbl_list.height.max(1.0))),
             },
         );
         self.ui.widget(id!(grd_entries)).set_visible(cx, self.form.grd_entries.visible && self.form.pnl_list.visible);
@@ -2607,7 +2607,7 @@ impl App {
                 layout: &self.form.lbl_days.layout,
                 word_wrap: self.form.lbl_days.word_wrap,
                 auto_size: self.form.lbl_days.auto_size,
-                size: (300.0, 26.0),
+                size: (f64::from(self.form.lbl_days.width.max(1.0)), f64::from(self.form.lbl_days.height.max(1.0))),
             },
         );
         self.ui.widget(id!(pbx_days)).set_visible(cx, self.form.pbx_days.visible && self.form.pnl_days.visible);
@@ -2695,7 +2695,7 @@ impl App {
                 layout: &self.form.lbl_entry.layout,
                 word_wrap: self.form.lbl_entry.word_wrap,
                 auto_size: self.form.lbl_entry.auto_size,
-                size: (160.0, 28.0),
+                size: (f64::from(self.form.lbl_entry.width.max(1.0)), f64::from(self.form.lbl_entry.height.max(1.0))),
             },
         );
         self.ui.widget(id!(btn_new)).set_visible(cx, self.form.btn_new.visible && self.form.pnl_entry.visible);
@@ -2747,7 +2747,7 @@ impl App {
                 layout: &self.form.lbl_day.layout,
                 word_wrap: self.form.lbl_day.word_wrap,
                 auto_size: self.form.lbl_day.auto_size,
-                size: (150.0, 18.0),
+                size: (f64::from(self.form.lbl_day.width.max(1.0)), f64::from(self.form.lbl_day.height.max(1.0))),
             },
         );
         self.ui.widget(id!(dtp_day)).set_visible(cx, self.form.dtp_day.visible && self.form.pnl_entry.visible);
@@ -2812,7 +2812,7 @@ impl App {
                 layout: &self.form.lbl_started.layout,
                 word_wrap: self.form.lbl_started.word_wrap,
                 auto_size: self.form.lbl_started.auto_size,
-                size: (148.0, 18.0),
+                size: (f64::from(self.form.lbl_started.width.max(1.0)), f64::from(self.form.lbl_started.height.max(1.0))),
             },
         );
         self.ui.widget(id!(edt_started_vis)).set_visible(cx, self.form.edt_started.visible && self.form.pnl_entry.visible);
@@ -2877,7 +2877,7 @@ impl App {
                 layout: &self.form.lbl_project.layout,
                 word_wrap: self.form.lbl_project.word_wrap,
                 auto_size: self.form.lbl_project.auto_size,
-                size: (312.0, 18.0),
+                size: (f64::from(self.form.lbl_project.width.max(1.0)), f64::from(self.form.lbl_project.height.max(1.0))),
             },
         );
         self.ui.widget(id!(cbo_project)).set_visible(cx, self.form.cbo_project.visible && self.form.pnl_entry.visible);
@@ -2932,7 +2932,7 @@ impl App {
                 layout: &self.form.lbl_note.layout,
                 word_wrap: self.form.lbl_note.word_wrap,
                 auto_size: self.form.lbl_note.auto_size,
-                size: (312.0, 18.0),
+                size: (f64::from(self.form.lbl_note.width.max(1.0)), f64::from(self.form.lbl_note.height.max(1.0))),
             },
         );
         self.ui.widget(id!(edt_note_vis)).set_visible(cx, self.form.edt_note.visible && self.form.pnl_entry.visible);
@@ -2997,7 +2997,7 @@ impl App {
                 layout: &self.form.lbl_time.layout,
                 word_wrap: self.form.lbl_time.word_wrap,
                 auto_size: self.form.lbl_time.auto_size,
-                size: (150.0, 18.0),
+                size: (f64::from(self.form.lbl_time.width.max(1.0)), f64::from(self.form.lbl_time.height.max(1.0))),
             },
         );
         self.ui.widget(id!(edt_time_vis)).set_visible(cx, self.form.edt_time.visible && self.form.pnl_entry.visible);
@@ -3062,7 +3062,7 @@ impl App {
                 layout: &self.form.lbl_error.layout,
                 word_wrap: self.form.lbl_error.word_wrap,
                 auto_size: self.form.lbl_error.auto_size,
-                size: (312.0, 36.0),
+                size: (f64::from(self.form.lbl_error.width.max(1.0)), f64::from(self.form.lbl_error.height.max(1.0))),
             },
         );
         self.ui.widget(id!(btn_save)).set_visible(cx, self.form.btn_save.visible && self.form.pnl_entry.visible);

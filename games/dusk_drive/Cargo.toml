@@ -4,6 +4,6 @@ members = ["dusk_drive"]
 default-members = ["dusk_drive"]
 
 [patch.crates-io]
-makepad-platform = { git = "https://github.com/ModernRustWorks/crawrad", rev = "f9ccd18554ad22df238dff1b49b1c1c4581f46d5" }
-makepad-draw = { git = "https://github.com/ModernRustWorks/crawrad", rev = "f9ccd18554ad22df238dff1b49b1c1c4581f46d5" }
-makepad-widgets = { git = "https://github.com/ModernRustWorks/crawrad", rev = "f9ccd18554ad22df238dff1b49b1c1c4581f46d5" }
+makepad-platform = { git = "https://github.com/ModernRustWorks/crawrad", rev = "5dfa8be3ca3c8d80cc89acabaa6412aa08c9c73a" }
+makepad-draw = { git = "https://github.com/ModernRustWorks/crawrad", rev = "5dfa8be3ca3c8d80cc89acabaa6412aa08c9c73a" }
+makepad-widgets = { git = "https://github.com/ModernRustWorks/crawrad", rev = "5dfa8be3ca3c8d80cc89acabaa6412aa08c9c73a" }

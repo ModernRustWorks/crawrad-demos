@@ -1206,7 +1206,7 @@ impl App {
                 layout: &self.form.lbl_list.layout,
                 word_wrap: self.form.lbl_list.word_wrap,
                 auto_size: self.form.lbl_list.auto_size,
-                size: (200.0, 26.0),
+                size: (f64::from(self.form.lbl_list.width.max(1.0)), f64::from(self.form.lbl_list.height.max(1.0))),
             },
         );
         self.ui.widget(id!(grd_projects)).set_visible(cx, self.form.grd_projects.visible && self.form.pnl_list.visible);
@@ -1303,7 +1303,7 @@ impl App {
                 layout: &self.form.lbl_name.layout,
                 word_wrap: self.form.lbl_name.word_wrap,
                 auto_size: self.form.lbl_name.auto_size,
-                size: (268.0, 18.0),
+                size: (f64::from(self.form.lbl_name.width.max(1.0)), f64::from(self.form.lbl_name.height.max(1.0))),
             },
         );
         self.ui.widget(id!(edt_name_vis)).set_visible(cx, self.form.edt_name.visible && self.form.pnl_project.visible);
@@ -1368,7 +1368,7 @@ impl App {
                 layout: &self.form.lbl_planned.layout,
                 word_wrap: self.form.lbl_planned.word_wrap,
                 auto_size: self.form.lbl_planned.auto_size,
-                size: (120.0, 18.0),
+                size: (f64::from(self.form.lbl_planned.width.max(1.0)), f64::from(self.form.lbl_planned.height.max(1.0))),
             },
         );
         self.ui.widget(id!(edt_planned_vis)).set_visible(cx, self.form.edt_planned.visible && self.form.pnl_project.visible);
@@ -1433,7 +1433,7 @@ impl App {
                 layout: &self.form.lbl_color.layout,
                 word_wrap: self.form.lbl_color.word_wrap,
                 auto_size: self.form.lbl_color.auto_size,
-                size: (130.0, 18.0),
+                size: (f64::from(self.form.lbl_color.width.max(1.0)), f64::from(self.form.lbl_color.height.max(1.0))),
             },
         );
         self.ui.widget(id!(pnl_color)).set_visible(cx, self.form.pnl_color.visible && self.form.pnl_project.visible);
@@ -1510,7 +1510,7 @@ impl App {
                 layout: &self.form.lbl_error.layout,
                 word_wrap: self.form.lbl_error.word_wrap,
                 auto_size: self.form.lbl_error.auto_size,
-                size: (268.0, 36.0),
+                size: (f64::from(self.form.lbl_error.width.max(1.0)), f64::from(self.form.lbl_error.height.max(1.0))),
             },
         );
         self.ui.widget(id!(btn_save)).set_visible(cx, self.form.btn_save.visible && self.form.pnl_project.visible);

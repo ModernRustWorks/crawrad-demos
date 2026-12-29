@@ -1119,7 +1119,7 @@ impl App {
                 layout: &self.form.lbl_accounts.layout,
                 word_wrap: self.form.lbl_accounts.word_wrap,
                 auto_size: self.form.lbl_accounts.auto_size,
-                size: (200.0, 26.0),
+                size: (f64::from(self.form.lbl_accounts.width.max(1.0)), f64::from(self.form.lbl_accounts.height.max(1.0))),
             },
         );
         self.ui.widget(id!(edt_account_vis)).set_visible(cx, self.form.edt_account.visible && self.form.pnl_accounts.visible);
@@ -1267,7 +1267,7 @@ impl App {
                 layout: &self.form.lbl_categories.layout,
                 word_wrap: self.form.lbl_categories.word_wrap,
                 auto_size: self.form.lbl_categories.auto_size,
-                size: (200.0, 26.0),
+                size: (f64::from(self.form.lbl_categories.width.max(1.0)), f64::from(self.form.lbl_categories.height.max(1.0))),
             },
         );
         self.ui.widget(id!(edt_category_vis)).set_visible(cx, self.form.edt_category.visible && self.form.pnl_categories.visible);
@@ -1390,7 +1390,7 @@ impl App {
                 layout: &self.form.lbl_error.layout,
                 word_wrap: self.form.lbl_error.word_wrap,
                 auto_size: self.form.lbl_error.auto_size,
-                size: (440.0, 40.0),
+                size: (f64::from(self.form.lbl_error.width.max(1.0)), f64::from(self.form.lbl_error.height.max(1.0))),
             },
         );
         self.ui.widget(id!(btn_close)).set_visible(cx, self.form.btn_close.visible);

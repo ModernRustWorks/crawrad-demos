@@ -1406,7 +1406,7 @@ pub struct App {
     pub ds_totals_error: Option<String>,
     #[rust]
     pub ds_totals_revision: Option<u64>,
-    #[rust]
+    #[rust("2000-01-01".to_string())]
     pub dtp_day_date_time_bound: String,
     #[rust]
     pub dtp_day_declared_readonly: bool,
@@ -1788,7 +1788,7 @@ impl App {
                 layout: &self.form.lbl_title.layout,
                 word_wrap: self.form.lbl_title.word_wrap,
                 auto_size: self.form.lbl_title.auto_size,
-                size: (260.0, 32.0),
+                size: (f64::from(self.form.lbl_title.width.max(1.0)), f64::from(self.form.lbl_title.height.max(1.0))),
             },
         );
         self.ui.widget(id!(btn_before)).set_visible(cx, self.form.btn_before.visible);
@@ -1840,7 +1840,7 @@ impl App {
                 layout: &self.form.lbl_month.layout,
                 word_wrap: self.form.lbl_month.word_wrap,
                 auto_size: self.form.lbl_month.auto_size,
-                size: (180.0, 32.0),
+                size: (f64::from(self.form.lbl_month.width.max(1.0)), f64::from(self.form.lbl_month.height.max(1.0))),
             },
         );
         self.ui.widget(id!(btn_after)).set_visible(cx, self.form.btn_after.visible);
@@ -1936,7 +1936,7 @@ impl App {
                 layout: &self.form.lbl_in_name.layout,
                 word_wrap: self.form.lbl_in_name.word_wrap,
                 auto_size: self.form.lbl_in_name.auto_size,
-                size: (300.0, 20.0),
+                size: (f64::from(self.form.lbl_in_name.width.max(1.0)), f64::from(self.form.lbl_in_name.height.max(1.0))),
             },
         );
         self.ui.widget(id!(lbl_in_value)).set_visible(cx, self.form.lbl_in_value.visible && self.form.pnl_in.visible);
@@ -1969,7 +1969,7 @@ impl App {
                 layout: &self.form.lbl_in_value.layout,
                 word_wrap: self.form.lbl_in_value.word_wrap,
                 auto_size: self.form.lbl_in_value.auto_size,
-                size: (310.0, 34.0),
+                size: (f64::from(self.form.lbl_in_value.width.max(1.0)), f64::from(self.form.lbl_in_value.height.max(1.0))),
             },
         );
         self.ui.widget(id!(pnl_out)).set_visible(cx, self.form.pnl_out.visible);
@@ -2027,7 +2027,7 @@ impl App {
                 layout: &self.form.lbl_out_name.layout,
                 word_wrap: self.form.lbl_out_name.word_wrap,
                 auto_size: self.form.lbl_out_name.auto_size,
-                size: (300.0, 20.0),
+                size: (f64::from(self.form.lbl_out_name.width.max(1.0)), f64::from(self.form.lbl_out_name.height.max(1.0))),
             },
         );
         self.ui.widget(id!(lbl_out_value)).set_visible(cx, self.form.lbl_out_value.visible && self.form.pnl_out.visible);
@@ -2060,7 +2060,7 @@ impl App {
                 layout: &self.form.lbl_out_value.layout,
                 word_wrap: self.form.lbl_out_value.word_wrap,
                 auto_size: self.form.lbl_out_value.auto_size,
-                size: (310.0, 34.0),
+                size: (f64::from(self.form.lbl_out_value.width.max(1.0)), f64::from(self.form.lbl_out_value.height.max(1.0))),
             },
         );
         self.ui.widget(id!(pnl_left)).set_visible(cx, self.form.pnl_left.visible);
@@ -2118,7 +2118,7 @@ impl App {
                 layout: &self.form.lbl_left_name.layout,
                 word_wrap: self.form.lbl_left_name.word_wrap,
                 auto_size: self.form.lbl_left_name.auto_size,
-                size: (300.0, 20.0),
+                size: (f64::from(self.form.lbl_left_name.width.max(1.0)), f64::from(self.form.lbl_left_name.height.max(1.0))),
             },
         );
         self.ui.widget(id!(lbl_left_value)).set_visible(cx, self.form.lbl_left_value.visible && self.form.pnl_left.visible);
@@ -2151,7 +2151,7 @@ impl App {
                 layout: &self.form.lbl_left_value.layout,
                 word_wrap: self.form.lbl_left_value.word_wrap,
                 auto_size: self.form.lbl_left_value.auto_size,
-                size: (310.0, 34.0),
+                size: (f64::from(self.form.lbl_left_value.width.max(1.0)), f64::from(self.form.lbl_left_value.height.max(1.0))),
             },
         );
         self.ui.widget(id!(pnl_list)).set_visible(cx, self.form.pnl_list.visible);
@@ -2209,7 +2209,7 @@ impl App {
                 layout: &self.form.lbl_list.layout,
                 word_wrap: self.form.lbl_list.word_wrap,
                 auto_size: self.form.lbl_list.auto_size,
-                size: (200.0, 28.0),
+                size: (f64::from(self.form.lbl_list.width.max(1.0)), f64::from(self.form.lbl_list.height.max(1.0))),
             },
         );
         self.ui.widget(id!(edt_search_vis)).set_visible(cx, self.form.edt_search.visible && self.form.pnl_list.visible);
@@ -2322,7 +2322,7 @@ impl App {
                 layout: &self.form.lbl_spent.layout,
                 word_wrap: self.form.lbl_spent.word_wrap,
                 auto_size: self.form.lbl_spent.auto_size,
-                size: (400.0, 26.0),
+                size: (f64::from(self.form.lbl_spent.width.max(1.0)), f64::from(self.form.lbl_spent.height.max(1.0))),
             },
         );
         self.ui.widget(id!(pnt_spent)).set_visible(cx, self.form.pnt_spent.visible && self.form.pnl_spent.visible);
@@ -2410,7 +2410,7 @@ impl App {
                 layout: &self.form.lbl_entry.layout,
                 word_wrap: self.form.lbl_entry.word_wrap,
                 auto_size: self.form.lbl_entry.auto_size,
-                size: (160.0, 28.0),
+                size: (f64::from(self.form.lbl_entry.width.max(1.0)), f64::from(self.form.lbl_entry.height.max(1.0))),
             },
         );
         self.ui.widget(id!(btn_new)).set_visible(cx, self.form.btn_new.visible && self.form.pnl_entry.visible);
@@ -2462,7 +2462,7 @@ impl App {
                 layout: &self.form.lbl_day.layout,
                 word_wrap: self.form.lbl_day.word_wrap,
                 auto_size: self.form.lbl_day.auto_size,
-                size: (150.0, 18.0),
+                size: (f64::from(self.form.lbl_day.width.max(1.0)), f64::from(self.form.lbl_day.height.max(1.0))),
             },
         );
         self.ui.widget(id!(dtp_day)).set_visible(cx, self.form.dtp_day.visible && self.form.pnl_entry.visible);
@@ -2527,7 +2527,7 @@ impl App {
                 layout: &self.form.lbl_kind.layout,
                 word_wrap: self.form.lbl_kind.word_wrap,
                 auto_size: self.form.lbl_kind.auto_size,
-                size: (150.0, 18.0),
+                size: (f64::from(self.form.lbl_kind.width.max(1.0)), f64::from(self.form.lbl_kind.height.max(1.0))),
             },
         );
         self.ui.widget(id!(cbo_kind)).set_visible(cx, self.form.cbo_kind.visible && self.form.pnl_entry.visible);
@@ -2582,7 +2582,7 @@ impl App {
                 layout: &self.form.lbl_description.layout,
                 word_wrap: self.form.lbl_description.word_wrap,
                 auto_size: self.form.lbl_description.auto_size,
-                size: (314.0, 18.0),
+                size: (f64::from(self.form.lbl_description.width.max(1.0)), f64::from(self.form.lbl_description.height.max(1.0))),
             },
         );
         self.ui.widget(id!(edt_description_vis)).set_visible(cx, self.form.edt_description.visible && self.form.pnl_entry.visible);
@@ -2647,7 +2647,7 @@ impl App {
                 layout: &self.form.lbl_category.layout,
                 word_wrap: self.form.lbl_category.word_wrap,
                 auto_size: self.form.lbl_category.auto_size,
-                size: (150.0, 18.0),
+                size: (f64::from(self.form.lbl_category.width.max(1.0)), f64::from(self.form.lbl_category.height.max(1.0))),
             },
         );
         self.ui.widget(id!(cbo_category)).set_visible(cx, self.form.cbo_category.visible && self.form.pnl_entry.visible);
@@ -2702,7 +2702,7 @@ impl App {
                 layout: &self.form.lbl_account.layout,
                 word_wrap: self.form.lbl_account.word_wrap,
                 auto_size: self.form.lbl_account.auto_size,
-                size: (150.0, 18.0),
+                size: (f64::from(self.form.lbl_account.width.max(1.0)), f64::from(self.form.lbl_account.height.max(1.0))),
             },
         );
         self.ui.widget(id!(cbo_account)).set_visible(cx, self.form.cbo_account.visible && self.form.pnl_entry.visible);
@@ -2757,7 +2757,7 @@ impl App {
                 layout: &self.form.lbl_amount.layout,
                 word_wrap: self.form.lbl_amount.word_wrap,
                 auto_size: self.form.lbl_amount.auto_size,
-                size: (150.0, 18.0),
+                size: (f64::from(self.form.lbl_amount.width.max(1.0)), f64::from(self.form.lbl_amount.height.max(1.0))),
             },
         );
         self.ui.widget(id!(edt_amount_vis)).set_visible(cx, self.form.edt_amount.visible && self.form.pnl_entry.visible);
@@ -2822,7 +2822,7 @@ impl App {
                 layout: &self.form.lbl_error.layout,
                 word_wrap: self.form.lbl_error.word_wrap,
                 auto_size: self.form.lbl_error.auto_size,
-                size: (314.0, 36.0),
+                size: (f64::from(self.form.lbl_error.width.max(1.0)), f64::from(self.form.lbl_error.height.max(1.0))),
             },
         );
         self.ui.widget(id!(btn_save)).set_visible(cx, self.form.btn_save.visible && self.form.pnl_entry.visible);
