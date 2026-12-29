@@ -1,0 +1,30 @@
+[package]
+name = "home_budget"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+
+[dependencies]
+makepad-widgets = "1.0"
+crawrad-runtime = { git = "https://github.com/ModernRustWorks/crawrad", rev = "f9ccd18554ad22df238dff1b49b1c1c4581f46d5" }
+crawrad-runtime-makepad = { git = "https://github.com/ModernRustWorks/crawrad", rev = "f9ccd18554ad22df238dff1b49b1c1c4581f46d5" }
+portadb-crawrad = { git = "https://github.com/ModernRustWorks/crawrad", rev = "f9ccd18554ad22df238dff1b49b1c1c4581f46d5" }
+crawrad-binding = { features = ["rusqlite"] , git = "https://github.com/ModernRustWorks/crawrad", rev = "f9ccd18554ad22df238dff1b49b1c1c4581f46d5" }
+datagrid = { git = "https://github.com/ModernRustWorks/crawrad", rev = "f9ccd18554ad22df238dff1b49b1c1c4581f46d5" }
+datagrid-sql = { git = "https://github.com/ModernRustWorks/crawrad", rev = "f9ccd18554ad22df238dff1b49b1c1c4581f46d5" }
+
+[build-dependencies]
+embed-resource = "3.0"
+
+[package.metadata.crawrad]
+title = "Home budget"
+icon = "custom"
+
+[package.metadata.crawrad.log]
+enabled = true
+file_name = "{app}_{date}.log"
+folder = "user"
+debug_level = "info"
+release_level = "warn"
+new_file = "day"
+keep = 30

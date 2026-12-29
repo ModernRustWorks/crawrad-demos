@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "start": "Title",
+  "scenes": [
+    {
+      "name": "Title",
+      "entities": [
+        {
+          "name": "title",
+          "rect": {
+            "x": 283.0,
+            "y": 180.0,
+            "w": 234.0,
+            "h": 70.0
+          },
+          "visual": {
+            "Text": {
+              "text": "PONG",
+              "size": 64.0,
+              "color": "#ffffff"
+            }
+          },
+          "collides": false
+        },
+        {
+          "name": "prompt",
+          "rect": {
+            "x": 207.0,
+            "y": 310.0,
+            "w": 386.0,
+            "h": 30.0
+          },
+          "visual": {
+            "Text": {
+              "text": "Space to play · W/S or ↑/↓",
+              "size": 24.0,
+              "color": "#a0b4d0"
+            }
+          },
+          "collides": false
+        },
+        {
+          "name": "goal",
+          "rect": {
+            "x": 346.0,
+            "y": 350.0,
+            "w": 108.0,
+            "h": 28.0
+          },
+          "visual": {
+            "Text": {
+              "text": "First to 5",
+              "size": 20.0,
+              "color": "#a0b4d0"
+            }
+          },
+          "collides": false
+        }
+      ],
+      "on_enter": null,
+      "on_update": null,
+      "on_exit": null,
+      "on_key": [],
+      "on_collide": []
+    },
+    {
+      "name": "Playing",
+      "entities": [
+        {
+          "name": "ball",
+          "rect": {
+            "x": 392.0,
+            "y": 292.0,
+            "w": 16.0,
+            "h": 16.0
+          },
+          "visual": {
+            "Box": {
+              "color": "#ffffff"
+            }
+          },
+          "collides": true
+        },
+        {
+          "name": "left",
+          "rect": {
+            "x": 32.0,
+            "y": 250.0,
+            "w": 16.0,
+            "h": 100.0
+          },
+          "visual": {
+            "Box": {
+              "color": "#4fd1c5"
+            }
+          },
+          "collides": true
+        },
+        {
+          "name": "right",
+          "rect": {
+            "x": 752.0,
+            "y": 250.0,
+            "w": 16.0,
+            "h": 100.0
+          },
+          "visual": {
+            "Box": {
+              "color": "#f6ad55"
+            }
+          },
+          "collides": true
+        },
+        {
+          "name": "score",
+          "rect": {
+            "x": 355.0,
+            "y": 24.0,
+            "w": 120.0,
+            "h": 40.0
+          },
+          "visual": {
+            "Text": {
+              "text": "0 - 0",
+              "size": 32.0,
+              "color": "#ffffff"
+            }
+          },
+          "collides": false
+        }
+      ],
+      "on_enter": "playing_enter",
+      "on_update": "playing_update",
+      "on_exit": null,
+      "on_key": [],
+      "on_collide": [
+        {
+          "a": "ball",
+          "b": "left",
+          "handler": "ball_hits_paddle"
+        },
+        {
+          "a": "ball",
+          "b": "right",
+          "handler": "ball_hits_paddle"
+        }
+      ]
+    },
+    {
+      "name": "GameOver",
+      "entities": [
+        {
+          "name": "banner",
+          "rect": {
+            "x": 150.0,
+            "y": 260.0,
+            "w": 500.0,
+            "h": 60.0
+          },
+          "visual": {
+            "Text": {
+              "text": "Game over",
+              "size": 40.0,
+              "color": "#fc8181"
+            }
+          },
+          "collides": false
+        }
+      ],
+      "on_enter": "game_over_enter",
+      "on_update": null,
+      "on_exit": null,
+      "on_key": [],
+      "on_collide": []
+    }
+  ],
+  "transitions": [
+    {
+      "from": "Title",
+      "to": "Playing",
+      "trigger": {
+        "Key": "Space"
+      }
+    },
+    {
+      "from": "Playing",
+      "to": "GameOver",
+      "trigger": {
+        "Condition": "someone_won"
+      }
+    },
+    {
+      "from": "GameOver",
+      "to": "Title",
+      "trigger": {
+        "Key": "Enter"
+      }
+    },
+    {
+      "from": "GameOver",
+      "to": "Title",
+      "trigger": {
+        "Timer": 3.0
+      }
+    }
+  ]
+}

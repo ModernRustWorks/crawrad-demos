@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["pong"]
+default-members = ["pong"]
+
+[patch.crates-io]
+makepad-platform = { git = "https://github.com/ModernRustWorks/crawrad", rev = "f9ccd18554ad22df238dff1b49b1c1c4581f46d5" }
+makepad-draw = { git = "https://github.com/ModernRustWorks/crawrad", rev = "f9ccd18554ad22df238dff1b49b1c1c4581f46d5" }
+makepad-widgets = { git = "https://github.com/ModernRustWorks/crawrad", rev = "f9ccd18554ad22df238dff1b49b1c1c4581f46d5" }

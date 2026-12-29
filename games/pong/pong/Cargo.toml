@@ -1,0 +1,16 @@
+[package]
+name = "pong"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+
+[dependencies]
+makepad-widgets = "1.0"
+crawrad-runtime = { git = "https://github.com/ModernRustWorks/crawrad", rev = "f9ccd18554ad22df238dff1b49b1c1c4581f46d5" }
+crawrad-runtime-makepad = { git = "https://github.com/ModernRustWorks/crawrad", rev = "f9ccd18554ad22df238dff1b49b1c1c4581f46d5" }
+
+[package.metadata.crawrad]
+platforms = ["desktop", "web"]
+
+[build-dependencies]
+embed-resource = "3.0"
