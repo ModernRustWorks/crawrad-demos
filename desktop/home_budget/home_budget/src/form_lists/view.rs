@@ -23,7 +23,10 @@ impl FormLists {
     }
 
     pub(super) fn name_account(&mut self) {
-        let named = self.ds_accounts.accounts_name.set_text(self.edt_account.text.trim());
+        let named = self
+            .ds_accounts
+            .accounts_name
+            .set_text(self.edt_account.text.trim());
         self.lbl_error.text = named.err().unwrap_or_default();
         self.edt_account.text.clear();
     }

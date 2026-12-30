@@ -66,7 +66,8 @@ impl FormMain {
 
     /// `edt_search.on_change`
     pub fn search(&mut self) {
-        self.ds_entries.set_param("search", self.edt_search.text.trim());
+        self.ds_entries
+            .set_param("search", self.edt_search.text.trim());
     }
 
     /// `pbx_spent.on_paint`

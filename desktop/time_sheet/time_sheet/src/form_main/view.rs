@@ -168,7 +168,11 @@ impl FormMain {
             let day = self.data.week.day_for_new(&today());
             vec![
                 entry.day.set_text(&day),
-                entry.project.set_text(if only.is_empty() { &self.cbo_doing.text } else { &only }),
+                entry.project.set_text(if only.is_empty() {
+                    &self.cbo_doing.text
+                } else {
+                    &only
+                }),
             ]
         };
         let refused = filled.into_iter().find_map(Result::err);
@@ -292,7 +296,12 @@ impl FormMain {
     }
 
     pub(super) fn offer_projects(&mut self) {
-        let names: Vec<String> = self.ds_projects.rows().iter().map(|row| row["name"].clone()).collect();
+        let names: Vec<String> = self
+            .ds_projects
+            .rows()
+            .iter()
+            .map(|row| row["name"].clone())
+            .collect();
         offer(&mut self.cbo_doing, &names);
         offer(&mut self.cbo_project, &names);
         let mut all = vec![ALL.to_string()];
@@ -312,10 +321,17 @@ impl FormMain {
 
     /// The time of the week, beside what was planned for it.
     pub(super) fn show_total(&mut self) {
-        let worked: i64 = self.ds_days.rows().iter().map(|row| minutes(&row["total"])).sum();
+        let worked: i64 = self
+            .ds_days
+            .rows()
+            .iter()
+            .map(|row| minutes(&row["total"]))
+            .sum();
         let only = self.only().to_string();
         let projects = self.ds_projects.rows();
-        let shown = projects.iter().filter(|row| only.is_empty() || row["name"] == only);
+        let shown = projects
+            .iter()
+            .filter(|row| only.is_empty() || row["name"] == only);
         let planned: f64 = shown.map(|row| row["planned"].parse().unwrap_or(0.0)).sum();
         let worked = sheet::time(worked);
         self.lbl_total.text = if planned > 0.0 {

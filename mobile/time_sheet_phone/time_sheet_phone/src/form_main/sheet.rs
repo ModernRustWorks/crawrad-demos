@@ -63,7 +63,10 @@ impl Week {
 
 /// The day of the month in `2026-12-28`: `28`.
 pub fn day_of_month(day: &str) -> &str {
-    day.rsplit('-').next().unwrap_or(day).trim_start_matches('0')
+    day.rsplit('-')
+        .next()
+        .unwrap_or(day)
+        .trim_start_matches('0')
 }
 
 /// Days from 1970-01-01 to `YYYY-MM-DD`, in the calendar of today.
@@ -114,7 +117,11 @@ pub fn minutes_worked(seconds: u64) -> i64 {
 /// The minutes in what was typed: `1:30`, `1.5`, `1,5`, `2` and `2h` are hours,
 /// `45m` is minutes.
 pub fn minutes_typed(text: &str) -> Option<i64> {
-    let text = text.trim().to_lowercase().replace(' ', "").replace(',', ".");
+    let text = text
+        .trim()
+        .to_lowercase()
+        .replace(' ', "")
+        .replace(',', ".");
     let minutes = if let Some((hours, minutes)) = text.split_once(':') {
         let (hours, minutes): (i64, i64) = (hours.parse().ok()?, minutes.parse().ok()?);
         ((0..60).contains(&minutes) && (0..=24).contains(&hours)).then_some(hours * 60 + minutes)?
@@ -122,7 +129,9 @@ pub fn minutes_typed(text: &str) -> Option<i64> {
         minutes.parse().ok()?
     } else {
         let hours: f64 = text.strip_suffix('h').unwrap_or(&text).parse().ok()?;
-        (0.0..=24.0).contains(&hours).then_some((hours * 60.0).round() as i64)?
+        (0.0..=24.0)
+            .contains(&hours)
+            .then_some((hours * 60.0).round() as i64)?
     };
     (1..=DAY).contains(&minutes).then_some(minutes)
 }

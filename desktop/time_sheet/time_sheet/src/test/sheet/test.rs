@@ -7,7 +7,10 @@ fn a_week_goes_from_monday_to_sunday() {
     assert_eq!(week.day(7), "2027-01-04");
     assert_eq!(Week::of("2027-01-03"), Some(week));
     assert_eq!(Week::of("2027-01-04"), Some(week.plus(1)));
-    assert_eq!(Week::of("2024-02-29").expect("a leap day").day(3), "2024-02-29");
+    assert_eq!(
+        Week::of("2024-02-29").expect("a leap day").day(3),
+        "2024-02-29"
+    );
     assert_eq!(Week::of("2026-13-01"), None);
     assert_eq!(Week::of("soon"), None);
 }
@@ -41,7 +44,16 @@ fn the_time_worked_is_read_in_the_ways_people_write_it() {
     ] {
         assert_eq!(minutes_typed(text), Some(minutes), "{text}");
     }
-    for text in ["", "0", "1:75", "25", "24:01", "-1", "soon", "9999999999999999999m"] {
+    for text in [
+        "",
+        "0",
+        "1:75",
+        "25",
+        "24:01",
+        "-1",
+        "soon",
+        "9999999999999999999m",
+    ] {
         assert_eq!(minutes_typed(text), None, "{text}");
     }
     assert_eq!(time(65), "1:05");
@@ -74,6 +86,9 @@ fn a_colour_is_six_digits() {
 
 #[test]
 fn the_export_keeps_commas_and_runs_no_formula() {
-    assert_eq!(csv_line(&["a", "b, c", "say \"hi\""]), "a,\"b, c\",\"say \"\"hi\"\"\"\r\n");
+    assert_eq!(
+        csv_line(&["a", "b, c", "say \"hi\""]),
+        "a,\"b, c\",\"say \"\"hi\"\"\"\r\n"
+    );
     assert_eq!(csv_line(&["=1+1"]), "'=1+1\r\n");
 }

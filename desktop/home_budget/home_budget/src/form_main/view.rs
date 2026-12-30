@@ -101,7 +101,10 @@ impl FormMain {
             self.ds_entries.day.set_text(&day),
             self.ds_entries.kind.set_text("Expense"),
         ];
-        self.lbl_error.text = started.into_iter().find_map(Result::err).unwrap_or_default();
+        self.lbl_error.text = started
+            .into_iter()
+            .find_map(Result::err)
+            .unwrap_or_default();
     }
 
     /// Shows the month of the entry just saved, which may be another one.

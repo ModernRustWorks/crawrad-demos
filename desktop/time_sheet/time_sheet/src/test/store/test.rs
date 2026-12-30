@@ -38,7 +38,11 @@ fn a_renamed_project_keeps_its_entries() {
     let (file, url) = fresh("rename");
     let entries = PortaDbBridge::open_table(&url, "entries").expect("entries");
     entries.insert().expect("a new one");
-    for (field, value) in [("day", "2026-12-29"), ("project", "Client work"), ("minutes", "90")] {
+    for (field, value) in [
+        ("day", "2026-12-29"),
+        ("project", "Client work"),
+        ("minutes", "90"),
+    ] {
         entries.field_or_create(field).set(value.to_string());
     }
     entries.post().expect("saved");

@@ -40,7 +40,9 @@ impl FormMain {
         let url = store::url();
         match store::prepare(&url).and_then(|()| store::running(&url)) {
             Ok(running) => self.data.running = running,
-            Err(why) => self.toast1.show(format!("The sheet cannot be opened: {why}")),
+            Err(why) => self
+                .toast1
+                .show(format!("The sheet cannot be opened: {why}")),
         }
         self.conn1.url = url;
         if let Some(clock) = &self.data.running {
@@ -171,10 +173,11 @@ impl FormMain {
         let mut worked = self.ds_entries.minutes.text();
         sheet::time_shown(&mut worked);
         let project = self.ds_entries.project.text();
-        self.toast1.show(match store::keep_running(&self.conn1.url, None) {
-            Ok(()) => format!("{worked} on {project}, saved."),
-            Err(why) => why,
-        });
+        self.toast1
+            .show(match store::keep_running(&self.conn1.url, None) {
+                Ok(()) => format!("{worked} on {project}, saved."),
+                Err(why) => why,
+            });
         self.data.running = None;
         self.edt_doing.text.clear();
         self.show_clock_state();
@@ -216,7 +219,11 @@ impl FormMain {
         if let Some(clock) = &self.data.running {
             self.cbo_doing.text.clone_from(&clock.project);
         } else if !known {
-            self.cbo_doing.text = names.iter().next().map(ToString::to_string).unwrap_or_default();
+            self.cbo_doing.text = names
+                .iter()
+                .next()
+                .map(ToString::to_string)
+                .unwrap_or_default();
         }
         self.cbo_doing.items = names;
         self.show_total();
@@ -224,9 +231,17 @@ impl FormMain {
 
     /// The time of the week, beside what was planned for it.
     pub(super) fn show_total(&mut self) {
-        let worked: i64 = self.ds_days.rows().iter().map(|row| minutes(&row["total"])).sum();
+        let worked: i64 = self
+            .ds_days
+            .rows()
+            .iter()
+            .map(|row| minutes(&row["total"]))
+            .sum();
         let projects = self.ds_projects.rows();
-        let planned: f64 = projects.iter().map(|row| row["planned"].parse().unwrap_or(0.0)).sum();
+        let planned: f64 = projects
+            .iter()
+            .map(|row| row["planned"].parse().unwrap_or(0.0))
+            .sum();
         let worked = sheet::time(worked);
         self.lbl_total.text = if planned > 0.0 {
             let planned = sheet::time((planned * 60.0).round() as i64);

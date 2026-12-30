@@ -146,12 +146,12 @@ dependencies = [
 [[package]]
 name = "crawrad-component"
 version = "0.1.0"
-source = "git+https://github.com/ModernRustWorks/crawrad?rev=8deda986e3b366487a3c220a0fda7079019c3194#8deda986e3b366487a3c220a0fda7079019c3194"
+source = "git+https://github.com/ModernRustWorks/crawrad?rev=298c14b17bf8b858f149709956a5b64520606f77#298c14b17bf8b858f149709956a5b64520606f77"
 
 [[package]]
 name = "crawrad-flow-view"
 version = "0.1.0"
-source = "git+https://github.com/ModernRustWorks/crawrad?rev=8deda986e3b366487a3c220a0fda7079019c3194#8deda986e3b366487a3c220a0fda7079019c3194"
+source = "git+https://github.com/ModernRustWorks/crawrad?rev=298c14b17bf8b858f149709956a5b64520606f77#298c14b17bf8b858f149709956a5b64520606f77"
 dependencies = [
  "crawrad-note",
 ]
@@ -159,7 +159,7 @@ dependencies = [
 [[package]]
 name = "crawrad-ir"
 version = "0.1.0"
-source = "git+https://github.com/ModernRustWorks/crawrad?rev=8deda986e3b366487a3c220a0fda7079019c3194#8deda986e3b366487a3c220a0fda7079019c3194"
+source = "git+https://github.com/ModernRustWorks/crawrad?rev=298c14b17bf8b858f149709956a5b64520606f77#298c14b17bf8b858f149709956a5b64520606f77"
 dependencies = [
  "crawrad-note",
  "serde",
@@ -170,7 +170,7 @@ dependencies = [
 [[package]]
 name = "crawrad-note"
 version = "0.1.1"
-source = "git+https://github.com/ModernRustWorks/crawrad?rev=8deda986e3b366487a3c220a0fda7079019c3194#8deda986e3b366487a3c220a0fda7079019c3194"
+source = "git+https://github.com/ModernRustWorks/crawrad?rev=298c14b17bf8b858f149709956a5b64520606f77#298c14b17bf8b858f149709956a5b64520606f77"
 dependencies = [
  "crawrad-note-format",
  "proc-macro2",
@@ -181,7 +181,7 @@ dependencies = [
 [[package]]
 name = "crawrad-note-format"
 version = "0.1.1"
-source = "git+https://github.com/ModernRustWorks/crawrad?rev=8deda986e3b366487a3c220a0fda7079019c3194#8deda986e3b366487a3c220a0fda7079019c3194"
+source = "git+https://github.com/ModernRustWorks/crawrad?rev=298c14b17bf8b858f149709956a5b64520606f77#298c14b17bf8b858f149709956a5b64520606f77"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -191,7 +191,7 @@ dependencies = [
 [[package]]
 name = "crawrad-os"
 version = "0.1.0"
-source = "git+https://github.com/ModernRustWorks/crawrad?rev=8deda986e3b366487a3c220a0fda7079019c3194#8deda986e3b366487a3c220a0fda7079019c3194"
+source = "git+https://github.com/ModernRustWorks/crawrad?rev=298c14b17bf8b858f149709956a5b64520606f77#298c14b17bf8b858f149709956a5b64520606f77"
 dependencies = [
  "crawrad-note",
  "libc",
@@ -201,7 +201,7 @@ dependencies = [
 [[package]]
 name = "crawrad-runtime"
 version = "0.1.0"
-source = "git+https://github.com/ModernRustWorks/crawrad?rev=8deda986e3b366487a3c220a0fda7079019c3194#8deda986e3b366487a3c220a0fda7079019c3194"
+source = "git+https://github.com/ModernRustWorks/crawrad?rev=298c14b17bf8b858f149709956a5b64520606f77#298c14b17bf8b858f149709956a5b64520606f77"
 dependencies = [
  "arboard",
  "crawrad-component",
@@ -216,7 +216,7 @@ dependencies = [
 [[package]]
 name = "crawrad-runtime-makepad"
 version = "0.1.0"
-source = "git+https://github.com/ModernRustWorks/crawrad?rev=8deda986e3b366487a3c220a0fda7079019c3194#8deda986e3b366487a3c220a0fda7079019c3194"
+source = "git+https://github.com/ModernRustWorks/crawrad?rev=298c14b17bf8b858f149709956a5b64520606f77#298c14b17bf8b858f149709956a5b64520606f77"
 dependencies = [
  "crawrad-component",
  "crawrad-flow-view",
@@ -256,7 +256,7 @@ checksum = "be1e0bca6c3637f992fc1cc7cbc52a78c1ef6db076dbf1059c4323d6a2048376"
 [[package]]
 name = "datagrid"
 version = "0.1.0"
-source = "git+https://github.com/ModernRustWorks/crawrad?rev=8deda986e3b366487a3c220a0fda7079019c3194#8deda986e3b366487a3c220a0fda7079019c3194"
+source = "git+https://github.com/ModernRustWorks/crawrad?rev=298c14b17bf8b858f149709956a5b64520606f77#298c14b17bf8b858f149709956a5b64520606f77"
 
 [[package]]
 name = "dispatch2"
@@ -526,7 +526,7 @@ dependencies = [
 [[package]]
 name = "makepad-draw"
 version = "1.0.0"
-source = "git+https://github.com/ModernRustWorks/crawrad?rev=8deda986e3b366487a3c220a0fda7079019c3194#8deda986e3b366487a3c220a0fda7079019c3194"
+source = "git+https://github.com/ModernRustWorks/crawrad?rev=298c14b17bf8b858f149709956a5b64520606f77#298c14b17bf8b858f149709956a5b64520606f77"
 dependencies = [
  "ab_glyph_rasterizer",
  "fxhash",
@@ -703,7 +703,7 @@ checksum = "c195852bf1e5dc94b791340d497a7b3b0f92ecafc8ebfaab00f60b04dbe82556"
 [[package]]
 name = "makepad-platform"
 version = "1.0.0"
-source = "git+https://github.com/ModernRustWorks/crawrad?rev=8deda986e3b366487a3c220a0fda7079019c3194#8deda986e3b366487a3c220a0fda7079019c3194"
+source = "git+https://github.com/ModernRustWorks/crawrad?rev=298c14b17bf8b858f149709956a5b64520606f77#298c14b17bf8b858f149709956a5b64520606f77"
 dependencies = [
  "bitflags 2.13.3",
  "hilog-sys",
@@ -778,7 +778,7 @@ dependencies = [
 [[package]]
 name = "makepad-widgets"
 version = "1.0.0"
-source = "git+https://github.com/ModernRustWorks/crawrad?rev=8deda986e3b366487a3c220a0fda7079019c3194#8deda986e3b366487a3c220a0fda7079019c3194"
+source = "git+https://github.com/ModernRustWorks/crawrad?rev=298c14b17bf8b858f149709956a5b64520606f77#298c14b17bf8b858f149709956a5b64520606f77"
 dependencies = [
  "makepad-derive-widget",
  "makepad-draw",
