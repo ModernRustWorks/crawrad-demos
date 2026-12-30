@@ -4,6 +4,6 @@ members = ["time_sheet_phone"]
 default-members = ["time_sheet_phone"]
 
 [patch.crates-io]
-makepad-platform = { git = "https://github.com/ModernRustWorks/crawrad", rev = "298c14b17bf8b858f149709956a5b64520606f77" }
-makepad-draw = { git = "https://github.com/ModernRustWorks/crawrad", rev = "298c14b17bf8b858f149709956a5b64520606f77" }
-makepad-widgets = { git = "https://github.com/ModernRustWorks/crawrad", rev = "298c14b17bf8b858f149709956a5b64520606f77" }
+makepad-platform = { git = "https://github.com/ModernRustWorks/crawrad", rev = "ab3275e8a79c6dbbfe167846a61eaf778a5f054d" }
+makepad-draw = { git = "https://github.com/ModernRustWorks/crawrad", rev = "ab3275e8a79c6dbbfe167846a61eaf778a5f054d" }
+makepad-widgets = { git = "https://github.com/ModernRustWorks/crawrad", rev = "ab3275e8a79c6dbbfe167846a61eaf778a5f054d" }

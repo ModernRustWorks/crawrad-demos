@@ -1046,8 +1046,12 @@ impl App {
                 grid.set_group_bar(cx, self.form.grd_accounts.group_bar);
             }
             self.grd_accounts_opened = true;
+            let record = adapter.collection().cursor();
             if let Some(row) = self.grd_accounts_follow.row(adapter, grid.query().as_ref(), grid.rec_no()) {
                 grid.set_rec_no(cx, row);
+            }
+            if adapter.collection().cursor() != record {
+                crawrad_runtime_makepad::data_grid::dataset_moved(cx);
             }
         }
         self.form.grd_categories.readonly = self.grd_categories_declared_readonly || !self.ds_categories_adapter.as_ref().is_some_and(|adapter| adapter.takes_rows(self.form.ds_categories.auto_edit));
@@ -1060,8 +1064,12 @@ impl App {
                 grid.set_group_bar(cx, self.form.grd_categories.group_bar);
             }
             self.grd_categories_opened = true;
+            let record = adapter.collection().cursor();
             if let Some(row) = self.grd_categories_follow.row(adapter, grid.query().as_ref(), grid.rec_no()) {
                 grid.set_rec_no(cx, row);
+            }
+            if adapter.collection().cursor() != record {
+                crawrad_runtime_makepad::data_grid::dataset_moved(cx);
             }
         }
         self.ui.widget(id!(pnl_accounts)).set_visible(cx, self.form.pnl_accounts.visible);
@@ -1178,7 +1186,7 @@ impl App {
         self.ui.widget(id!(grd_accounts_dim)).set_visible(cx, self.form.grd_accounts.visible && self.form.pnl_accounts.visible && !self.form.grd_accounts.enabled);
         if !self.grd_accounts_opened {
             self.grd_accounts_opened = true;
-            let (source, columns) = match datagrid_sql::SqlSource::open_sqlite_dataset(crawrad_runtime::db_url::resolve_sqlite_url(&self.form.conn1.url, env!("CARGO_MANIFEST_DIR")), &self.form.ds_accounts.table, &self.form.ds_accounts.sql, &self.form.ds_accounts.filter, &self.form.ds_accounts.order_by, &self.form.ds_accounts.params) {
+            let (source, columns) = match datagrid_sql::SqlSource::open_dataset(crawrad_runtime::db_url::resolve_sqlite_url(&self.form.conn1.url, env!("CARGO_MANIFEST_DIR")), &self.form.ds_accounts.table, &self.form.ds_accounts.sql, &self.form.ds_accounts.filter, &self.form.ds_accounts.order_by, &self.form.ds_accounts.params) {
                 Ok(source) => {
                     let columns = crawrad_runtime::grid::GridColumn::from_schema_and_design(datagrid::RowSource::schema(&source), &[crawrad_runtime::grid::ColumnSpec { field: "name".to_string(), title: "Name".to_string(), width: 0, align: "taLeftJustify".to_string(), display_format: "".to_string(), visible: true, null_text: "".to_string(), boolean_texts: "".to_string(), value_map: "".to_string(), renderer: "crText".to_string(), title_alignment: "taLeftJustify".to_string(), min_width: 0, max_width: 0, color: crawrad_runtime::grid::Color { r: 0, g: 0, b: 0, a: 0 }, text_color: crawrad_runtime::grid::Color { r: 0, g: 0, b: 0, a: 0 }, title_color: crawrad_runtime::grid::Color { r: 0, g: 0, b: 0, a: 0 }, vertical_alignment: "tlCenter".to_string(), padding: crawrad_runtime::grid::Edges { left: 0.0, top: 0.0, right: 0.0, bottom: 0.0 }, ellipsis: false, word_wrap: false, title_word_wrap: false, title_hint: "".to_string(), cell_hint: false, title_font: crawrad_runtime::grid::Font { name: "".to_string(), size: 0.0, bold: false, italic: false, underline: false, strike_out: false, color: crawrad_runtime::grid::Color { r: 0, g: 0, b: 0, a: 0 } }, font: crawrad_runtime::grid::Font { name: "".to_string(), size: 0.0, bold: false, italic: false, underline: false, strike_out: false, color: crawrad_runtime::grid::Color { r: 0, g: 0, b: 0, a: 0 } }, auto_size: false, resizable: true, movable: true, sortable: true, sort_order: "soNone".to_string(), sort_priority: 0, nulls_position: "npLast".to_string(), groupable: true, group_index: 0, summary: "smNone".to_string(), summary_format: "".to_string(), group_summary: "smNone".to_string(), filterable: false, filter_kind: "fkAuto".to_string(), read_only: false, required: false, default_value: "".to_string(), max_length: 0, min_value: 0, max_value: 0, tab_stop: true, editor: "edAuto".to_string(), pick_list: vec![], edit_mask: "".to_string(), get_text_hook: false, set_text_hook: false, validate_hook: false, field_type: "TEXT".to_string(), lookup_key: "".to_string(), lookup_display: vec![], button_hook: false, drop_down_count: 8, draw_cell_hook: false, style_rules: vec![] }]);
                     (std::sync::Arc::new(source) as std::sync::Arc<dyn datagrid::RowSource>, columns)
@@ -1326,7 +1334,7 @@ impl App {
         self.ui.widget(id!(grd_categories_dim)).set_visible(cx, self.form.grd_categories.visible && self.form.pnl_categories.visible && !self.form.grd_categories.enabled);
         if !self.grd_categories_opened {
             self.grd_categories_opened = true;
-            let (source, columns) = match datagrid_sql::SqlSource::open_sqlite_dataset(crawrad_runtime::db_url::resolve_sqlite_url(&self.form.conn1.url, env!("CARGO_MANIFEST_DIR")), &self.form.ds_categories.table, &self.form.ds_categories.sql, &self.form.ds_categories.filter, &self.form.ds_categories.order_by, &self.form.ds_categories.params) {
+            let (source, columns) = match datagrid_sql::SqlSource::open_dataset(crawrad_runtime::db_url::resolve_sqlite_url(&self.form.conn1.url, env!("CARGO_MANIFEST_DIR")), &self.form.ds_categories.table, &self.form.ds_categories.sql, &self.form.ds_categories.filter, &self.form.ds_categories.order_by, &self.form.ds_categories.params) {
                 Ok(source) => {
                     let columns = crawrad_runtime::grid::GridColumn::from_schema_and_design(datagrid::RowSource::schema(&source), &[crawrad_runtime::grid::ColumnSpec { field: "name".to_string(), title: "Name".to_string(), width: 0, align: "taLeftJustify".to_string(), display_format: "".to_string(), visible: true, null_text: "".to_string(), boolean_texts: "".to_string(), value_map: "".to_string(), renderer: "crText".to_string(), title_alignment: "taLeftJustify".to_string(), min_width: 0, max_width: 0, color: crawrad_runtime::grid::Color { r: 0, g: 0, b: 0, a: 0 }, text_color: crawrad_runtime::grid::Color { r: 0, g: 0, b: 0, a: 0 }, title_color: crawrad_runtime::grid::Color { r: 0, g: 0, b: 0, a: 0 }, vertical_alignment: "tlCenter".to_string(), padding: crawrad_runtime::grid::Edges { left: 0.0, top: 0.0, right: 0.0, bottom: 0.0 }, ellipsis: false, word_wrap: false, title_word_wrap: false, title_hint: "".to_string(), cell_hint: false, title_font: crawrad_runtime::grid::Font { name: "".to_string(), size: 0.0, bold: false, italic: false, underline: false, strike_out: false, color: crawrad_runtime::grid::Color { r: 0, g: 0, b: 0, a: 0 } }, font: crawrad_runtime::grid::Font { name: "".to_string(), size: 0.0, bold: false, italic: false, underline: false, strike_out: false, color: crawrad_runtime::grid::Color { r: 0, g: 0, b: 0, a: 0 } }, auto_size: false, resizable: true, movable: true, sortable: true, sort_order: "soNone".to_string(), sort_priority: 0, nulls_position: "npLast".to_string(), groupable: true, group_index: 0, summary: "smNone".to_string(), summary_format: "".to_string(), group_summary: "smNone".to_string(), filterable: false, filter_kind: "fkAuto".to_string(), read_only: false, required: false, default_value: "".to_string(), max_length: 0, min_value: 0, max_value: 0, tab_stop: true, editor: "edAuto".to_string(), pick_list: vec![], edit_mask: "".to_string(), get_text_hook: false, set_text_hook: false, validate_hook: false, field_type: "TEXT".to_string(), lookup_key: "".to_string(), lookup_display: vec![], button_hook: false, drop_down_count: 8, draw_cell_hook: false, style_rules: vec![] }]);
                     (std::sync::Arc::new(source) as std::sync::Arc<dyn datagrid::RowSource>, columns)
