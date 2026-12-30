@@ -4,6 +4,6 @@ members = ["pong"]
 default-members = ["pong"]
 
 [patch.crates-io]
-makepad-platform = { git = "https://github.com/ModernRustWorks/crawrad", rev = "5dfa8be3ca3c8d80cc89acabaa6412aa08c9c73a" }
-makepad-draw = { git = "https://github.com/ModernRustWorks/crawrad", rev = "5dfa8be3ca3c8d80cc89acabaa6412aa08c9c73a" }
-makepad-widgets = { git = "https://github.com/ModernRustWorks/crawrad", rev = "5dfa8be3ca3c8d80cc89acabaa6412aa08c9c73a" }
+makepad-platform = { git = "https://github.com/ModernRustWorks/crawrad", rev = "8deda986e3b366487a3c220a0fda7079019c3194" }
+makepad-draw = { git = "https://github.com/ModernRustWorks/crawrad", rev = "8deda986e3b366487a3c220a0fda7079019c3194" }
+makepad-widgets = { git = "https://github.com/ModernRustWorks/crawrad", rev = "8deda986e3b366487a3c220a0fda7079019c3194" }
