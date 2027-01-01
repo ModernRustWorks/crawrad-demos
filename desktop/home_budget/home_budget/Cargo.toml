@@ -6,12 +6,12 @@ rust-version = "1.88"
 
 [dependencies]
 makepad-widgets = "1.0"
-crawrad-runtime = { git = "https://github.com/ModernRustWorks/crawrad", rev = "1dafd9f5d18ecdc6c72d5b232f7ac4092281c9ab" }
-crawrad-runtime-makepad = { git = "https://github.com/ModernRustWorks/crawrad", rev = "1dafd9f5d18ecdc6c72d5b232f7ac4092281c9ab" }
-portadb-crawrad = { git = "https://github.com/ModernRustWorks/crawrad", rev = "1dafd9f5d18ecdc6c72d5b232f7ac4092281c9ab" }
-crawrad-binding = { features = ["rusqlite"] , git = "https://github.com/ModernRustWorks/crawrad", rev = "1dafd9f5d18ecdc6c72d5b232f7ac4092281c9ab" }
-datagrid = { git = "https://github.com/ModernRustWorks/crawrad", rev = "1dafd9f5d18ecdc6c72d5b232f7ac4092281c9ab" }
-datagrid-sql = { git = "https://github.com/ModernRustWorks/crawrad", rev = "1dafd9f5d18ecdc6c72d5b232f7ac4092281c9ab" }
+crawrad-runtime = { git = "https://github.com/ModernRustWorks/crawrad", rev = "91150c9db928bd4f6c5b5a3d2ddf28faa8b26e2f" }
+crawrad-runtime-makepad = { git = "https://github.com/ModernRustWorks/crawrad", rev = "91150c9db928bd4f6c5b5a3d2ddf28faa8b26e2f" }
+portadb-crawrad = { git = "https://github.com/ModernRustWorks/crawrad", rev = "91150c9db928bd4f6c5b5a3d2ddf28faa8b26e2f" }
+crawrad-binding = { features = ["rusqlite"] , git = "https://github.com/ModernRustWorks/crawrad", rev = "91150c9db928bd4f6c5b5a3d2ddf28faa8b26e2f" }
+datagrid = { git = "https://github.com/ModernRustWorks/crawrad", rev = "91150c9db928bd4f6c5b5a3d2ddf28faa8b26e2f" }
+datagrid-sql = { git = "https://github.com/ModernRustWorks/crawrad", rev = "91150c9db928bd4f6c5b5a3d2ddf28faa8b26e2f" }
 
 [build-dependencies]
 embed-resource = "3.0"

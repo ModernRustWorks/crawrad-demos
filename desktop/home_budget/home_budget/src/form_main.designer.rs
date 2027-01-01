@@ -1040,7 +1040,7 @@ live_design! {
                 }
                 edt_search_vis = <View> {
                     width: Fit, height: Fit
-                    edt_search = <TextInput> {
+                    edt_search = <CrawradTextField> {
                         margin: {left: 417, top: 12}
                         width: 280, height: 32
                         padding: { top: 8.4, bottom: 0.0, left: 6.0, right: 6.0 }
@@ -1137,7 +1137,7 @@ live_design! {
                     margin: {left: 16, top: 80}
                     width: 150, height: 34
                     flow: Overlay, align: { x: 1.0, y: 0.0 }
-                    dtp_day_edit = <TextInput> {
+                    dtp_day_edit = <CrawradTextField> {
                         width: Fill, height: 34
                         margin: 0.0
                         padding: { top: 9.4, bottom: 0.0, left: 6.0, right: 26.0 }
@@ -1193,7 +1193,7 @@ live_design! {
                 }
                 edt_description_vis = <View> {
                     width: Fit, height: Fit
-                    edt_description = <TextInput> {
+                    edt_description = <CrawradTextField> {
                         margin: {left: 16, top: 146}
                         width: 314, height: 34
                         padding: { top: 9.4, bottom: 0.0, left: 6.0, right: 6.0 }
@@ -1257,7 +1257,7 @@ live_design! {
                 }
                 edt_amount_vis = <View> {
                     width: Fit, height: Fit
-                    edt_amount = <TextInput> {
+                    edt_amount = <CrawradTextField> {
                         margin: {left: 16, top: 278}
                         width: 150, height: 34
                         padding: { top: 9.4, bottom: 0.0, left: 6.0, right: 6.0 }

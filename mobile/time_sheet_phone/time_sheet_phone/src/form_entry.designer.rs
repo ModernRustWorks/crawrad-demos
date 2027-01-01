@@ -723,7 +723,7 @@ live_design! {
             }
             edt_note_vis = <View> {
                 width: Fit, height: Fit
-                edt_note = <TextInput> {
+                edt_note = <CrawradTextField> {
                     margin: {left: 16, top: 170}
                     width: 358, height: 44
                     padding: { top: 14.4, bottom: 0.0, left: 6.0, right: 6.0 }
@@ -744,7 +744,7 @@ live_design! {
                 margin: {left: 16, top: 250}
                 width: 358, height: 44
                 flow: Overlay, align: { x: 1.0, y: 0.0 }
-                dtp_day_edit = <TextInput> {
+                dtp_day_edit = <CrawradTextField> {
                     width: Fill, height: 44
                     margin: 0.0
                     padding: { top: 14.4, bottom: 0.0, left: 6.0, right: 26.0 }
@@ -770,7 +770,7 @@ live_design! {
             }
             edt_started_vis = <View> {
                 width: Fit, height: Fit
-                edt_started = <TextInput> {
+                edt_started = <CrawradTextField> {
                     margin: {left: 16, top: 330}
                     width: 170, height: 44
                     padding: { top: 14.4, bottom: 0.0, left: 6.0, right: 6.0 }
@@ -789,7 +789,7 @@ live_design! {
             }
             edt_time_vis = <View> {
                 width: Fit, height: Fit
-                edt_time = <TextInput> {
+                edt_time = <CrawradTextField> {
                     margin: {left: 204, top: 330}
                     width: 170, height: 44
                     padding: { top: 14.4, bottom: 0.0, left: 6.0, right: 6.0 }

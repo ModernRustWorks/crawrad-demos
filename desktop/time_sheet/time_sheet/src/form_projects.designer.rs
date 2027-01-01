@@ -862,7 +862,7 @@ live_design! {
                 }
                 edt_name_vis = <View> {
                     width: Fit, height: Fit
-                    edt_name = <TextInput> {
+                    edt_name = <CrawradTextField> {
                         margin: {left: 16, top: 80}
                         width: 268, height: 34
                         padding: { top: 9.4, bottom: 0.0, left: 6.0, right: 6.0 }
@@ -886,7 +886,7 @@ live_design! {
                 }
                 edt_planned_vis = <View> {
                     width: Fit, height: Fit
-                    edt_planned = <TextInput> {
+                    edt_planned = <CrawradTextField> {
                         margin: {left: 16, top: 146}
                         width: 120, height: 34
                         padding: { top: 9.4, bottom: 0.0, left: 6.0, right: 6.0 }

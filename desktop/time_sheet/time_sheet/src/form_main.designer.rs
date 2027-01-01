@@ -975,7 +975,7 @@ live_design! {
                 }
                 edt_doing_vis = <View> {
                     width: Fit, height: Fit
-                    edt_doing = <TextInput> {
+                    edt_doing = <CrawradTextField> {
                         margin: {left: 16, top: 28}
                         width: 470, height: 32
                         padding: { top: 8.4, bottom: 0.0, left: 6.0, right: 6.0 }
@@ -1168,7 +1168,7 @@ live_design! {
                     margin: {left: 16, top: 78}
                     width: 150, height: 34
                     flow: Overlay, align: { x: 1.0, y: 0.0 }
-                    dtp_day_edit = <TextInput> {
+                    dtp_day_edit = <CrawradTextField> {
                         width: Fill, height: 34
                         margin: 0.0
                         padding: { top: 9.4, bottom: 0.0, left: 6.0, right: 26.0 }
@@ -1204,7 +1204,7 @@ live_design! {
                 }
                 edt_started_vis = <View> {
                     width: Fit, height: Fit
-                    edt_started = <TextInput> {
+                    edt_started = <CrawradTextField> {
                         margin: {left: 180, top: 78}
                         width: 148, height: 34
                         padding: { top: 9.4, bottom: 0.0, left: 6.0, right: 6.0 }
@@ -1248,7 +1248,7 @@ live_design! {
                 }
                 edt_note_vis = <View> {
                     width: Fit, height: Fit
-                    edt_note = <TextInput> {
+                    edt_note = <CrawradTextField> {
                         margin: {left: 16, top: 210}
                         width: 312, height: 34
                         padding: { top: 9.4, bottom: 0.0, left: 6.0, right: 6.0 }
@@ -1272,7 +1272,7 @@ live_design! {
                 }
                 edt_time_vis = <View> {
                     width: Fit, height: Fit
-                    edt_time = <TextInput> {
+                    edt_time = <CrawradTextField> {
                         margin: {left: 16, top: 276}
                         width: 150, height: 34
                         padding: { top: 9.4, bottom: 0.0, left: 6.0, right: 6.0 }
